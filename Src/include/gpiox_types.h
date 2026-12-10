@@ -363,6 +363,84 @@ typedef enum {
 /** @} */ /* End of PLAY32_GPIOx_OTYPER_Types */
 
 /**
+ * @defgroup PLAY32_GPIOx_OSPEEDR_Types GPIO Port Output Speed Register (GPIOx_OSPEEDR)
+ * @brief Bit positions, masks, and output slew-rate enumerations for GPIOx_OSPEEDR (offset 0x08).
+ * @{
+ */
+#pragma region GPIOx_OSPEEDR_REGISTER
+
+#pragma region GPIOx_OSPEEDR_REGISTER_POSITION
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR0_POS    (0U)  /**< Bits [1:0]: Port x pin 0 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR1_POS    (2U)  /**< Bits [3:2]: Port x pin 1 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR2_POS    (4U)  /**< Bits [5:4]: Port x pin 2 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR3_POS    (6U)  /**< Bits [7:6]: Port x pin 3 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR4_POS    (8U)  /**< Bits [9:8]: Port x pin 4 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR5_POS    (10U) /**< Bits [11:10]: Port x pin 5 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR6_POS    (12U) /**< Bits [13:12]: Port x pin 6 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR7_POS    (14U) /**< Bits [15:14]: Port x pin 7 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR8_POS    (16U) /**< Bits [17:16]: Port x pin 8 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR9_POS    (18U) /**< Bits [19:18]: Port x pin 9 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR10_POS   (20U) /**< Bits [21:20]: Port x pin 10 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR11_POS   (22U) /**< Bits [23:22]: Port x pin 11 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR12_POS   (24U) /**< Bits [25:24]: Port x pin 12 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR13_POS   (26U) /**< Bits [27:26]: Port x pin 13 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR14_POS   (28U) /**< Bits [29:28]: Port x pin 14 output speed position. */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR15_POS   (30U) /**< Bits [31:30]: Port x pin 15 output speed position. */
+#pragma endregion
+
+#pragma region GPIOx_OSPEEDR_REGISTER_MASK
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR0_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR0_POS)  /**< Bits [1:0] mask (0x00000003). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR1_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR1_POS)  /**< Bits [3:2] mask (0x0000000C). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR2_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR2_POS)  /**< Bits [5:4] mask (0x00000030). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR3_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR3_POS)  /**< Bits [7:6] mask (0x000000C0). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR4_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR4_POS)  /**< Bits [9:8] mask (0x00000300). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR5_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR5_POS)  /**< Bits [11:10] mask (0x00000C00). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR6_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR6_POS)  /**< Bits [13:12] mask (0x00003000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR7_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR7_POS)  /**< Bits [15:14] mask (0x0000C000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR8_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR8_POS)  /**< Bits [17:16] mask (0x00030000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR9_MSK    (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR9_POS)  /**< Bits [19:18] mask (0x000C0000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR10_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR10_POS) /**< Bits [21:20] mask (0x00300000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR11_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR11_POS) /**< Bits [23:22] mask (0x00C00000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR12_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR12_POS) /**< Bits [25:24] mask (0x03000000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR13_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR13_POS) /**< Bits [27:26] mask (0x0C000000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR14_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR14_POS) /**< Bits [29:28] mask (0x30000000). */
+#define PLAY32_GPIOx_OSPEEDR_OSPEEDR15_MSK   (3UL << PLAY32_GPIOx_OSPEEDR_OSPEEDR15_POS) /**< Bits [31:30] mask (0xC0000000). */
+#pragma endregion
+
+#pragma region GPIOx_OSPEEDR_REGISTER_ENUM
+
+/**
+ * @brief  GPIO I/O output slew-rate speed (`OSPEEDRy[1:0]`) enumeration.
+ */
+typedef enum {
+    PLAY32_GPIOx_OSPEEDR_LOW_SPEED       = 0U, /**< Low speed (00). */
+    PLAY32_GPIOx_OSPEEDR_MEDIUM_SPEED    = 1U, /**< Medium speed (01). */
+    PLAY32_GPIOx_OSPEEDR_HIGH_SPEED      = 2U, /**< High speed (10). */
+    PLAY32_GPIOx_OSPEEDR_VERY_HIGH_SPEED = 3U  /**< Very high speed (11). */
+} PLAY32_GPIOx_OutputSpeed;
+
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed0;  /**< Output speed type for pin 0. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed1;  /**< Output speed type for pin 1. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed2;  /**< Output speed type for pin 2. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed3;  /**< Output speed type for pin 3. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed4;  /**< Output speed type for pin 4. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed5;  /**< Output speed type for pin 5. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed6;  /**< Output speed type for pin 6. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed7;  /**< Output speed type for pin 7. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed8;  /**< Output speed type for pin 8. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed9;  /**< Output speed type for pin 9. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed10; /**< Output speed type for pin 10. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed11; /**< Output speed type for pin 11. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed12; /**< Output speed type for pin 12. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed13; /**< Output speed type for pin 13. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed14; /**< Output speed type for pin 14. */
+typedef PLAY32_GPIOx_OutputSpeed PLAY32_GPIOx_OSPEEDR_OutputSpeed15; /**< Output speed type for pin 15. */
+
+#pragma endregion
+#pragma endregion
+/** @} */ /* End of PLAY32_GPIOx_OSPEEDR_Types */
+
+/**
  * @defgroup PLAY32_GPIOx_PUPDR_Types GPIO Port Pull-Up/Pull-Down Register (GPIOx_PUPDR)
  * @brief Bit positions, masks, and internal pull resistor enumeration for GPIOx_PUPDR (offset 0x0C).
  * @{
