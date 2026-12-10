@@ -47,7 +47,7 @@ void init_example(void) {
 
 ## Development Status
 
-This project is actively under development. Core system, clock, power, Flash, I/O, interrupt, timer, and serial modules (**RCC**, **PWR**, **FLASH**, **GPIO**, **SYSCFG**, **EXTI**, **NVIC**, **TIM2–TIM5**, and **USART1/2/6**) are **100% complete and fully operational**, along with full Doxygen API documentation and hardware-verified examples. Work is currently ongoing to expand this architecture to the remaining periphery of the MCU.
+This project is actively under development. Core system, clock, power, Flash, I/O, interrupt, timer, serial, and SPI/I2S modules (**RCC**, **PWR**, **FLASH**, **GPIO**, **SYSCFG**, **EXTI**, **NVIC**, **TIM2–TIM5**, **USART1/2/6**, and **SPI1–SPI4 / I2S2–I2S3**) are **100% complete and fully operational**, along with full Doxygen API documentation and hardware-verified examples. Work is currently ongoing to expand this architecture to the remaining periphery of the MCU.
 
 - [x] **RCC (Reset and Clock Control): Fully Completed (100%)**
   - [x] Oscillator & PLL control and status (`CR`, `PLLCFGR`, `PLLI2SCFGR`, `SSCGR`)
@@ -81,12 +81,16 @@ This project is actively under development. Core system, clock, power, Flash, I/
   - [x] APB1/APB2 peripheral addressing and register layout (`SR`, `DR`, `BRR`, `CR1`–`CR3`, `GTPR`)
   - [x] Atomic `rc_w0` status flag clearing (`RXNE`, `TC`, `LBD`, `CTS`) and direct `DR`/`BRR` writes
   - [x] Asynchronous, synchronous, hardware flow control (`RTS`/`CTS`), LIN, IrDA, Smartcard, and DMA triggers
+- [x] **SPI / I2S (SPI1–SPI4, I2S2–I2S3, I2S2ext–I2S3ext): Fully Completed (100%)**
+  - [x] APB1/APB2 peripheral addressing and full register map (`CR1`, `CR2`, `SR`, `DR`, `CRCPR`, `RXCRCR`, `TXCRCR`, `I2SCFGR`, `I2SPR`)
+  - [x] Master/slave modes, baud rate prescalers (`BR[2:0]`), 8/16-bit frames, Motorola/TI protocols, software/hardware NSS, and DMA triggers
+  - [x] Hardware CRC calculation (`CRCPR`, `RXCRCR`, `TXCRCR`) with atomic `rc_w0` `CRCERR` clearing and full I2S audio support
 - [x] **Documentation & Examples:**
-  - [x] Full Doxygen documentation across `RCC`, `PWR`, `FLASH`, `GPIOx`, `SYSCFG`, `EXTI`, `NVIC`, `TIMx`, and `USART`
+  - [x] Full Doxygen documentation across `RCC`, `PWR`, `FLASH`, `GPIOx`, `SYSCFG`, `EXTI`, `NVIC`, `TIMx`, `USART`, and `SPI`
   - [x] `examples/01_blinky_tim2` — Hardware-tested LED chaser using `TIM2` polling
   - [x] `examples/02_pwm_breathing_led` — 1 kHz hardware PWM LED fade using `TIM2_CH1` and `TIM3`
   - [x] `examples/03_usart_tx` — Periodic serial transmission over `USART2` (`PA2`/`PA3`) clocked by 25 MHz `HSE`
-- [ ] Remaining MCU periphery (`SPI`, `I2C`, `ADC`, `DMA`, `RTC`, `IWDG`) — *In Progress*
+ - [ ] Remaining MCU periphery (`I2C`, `ADC`, `DMA`, `RTC`, `IWDG`) — *In Progress*
 
 ## Generating Documentation
 
