@@ -94,9 +94,7 @@ This project is actively under development. Core system, clock, power, Flash, I/
   - [x] `examples/01_blinky_tim2` — Hardware-tested LED chaser using `TIM2` polling
   - [x] `examples/02_pwm_breathing_led` — 1 kHz hardware PWM LED fade using `TIM2_CH1` and `TIM3`
   - [x] `examples/03_usart_tx` — Periodic serial transmission over `USART2` (`PA2`/`PA3`) clocked by 25 MHz `HSE`
-  - [x] `examples/04_pll_84mhz_standby` — 84 MHz PLL boost with `FLASH` 2 WS + ART caches and `Standby` wakeup on `PA0`
-  - [x] `examples/05_exti_button_irq` — Hardware falling-edge `EXTI0` interrupt on `PA0` (`KEY`) toggling `PC13` with `USART2` logging
-- [ ] Remaining MCU periphery (`I2C`, `ADC`, `DMA`, `RTC`) — *In Progress*
+  - [ ] Remaining MCU periphery (`I2C`, `ADC`, `DMA`, `RTC`) — *In Progress*
 
 ## Generating Documentation
 
