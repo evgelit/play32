@@ -48,64 +48,64 @@
  * @see    PLAY32_SPI4
  */
 #define SPI_REGISTERS_TABLE(X) \
-/************************************************* SPI CR1 REGISTER ***************************************************/\
-X(clock_phase,                                     CR1,          CPHA,          ClockPhase,                        SET_RMW     )\
-X(clock_polarity,                                  CR1,          CPOL,          ClockPolarity,                     SET_RMW     )\
-X(master_selection,                                CR1,          MSTR,          MasterSelection,                   SET_RMW     )\
-X(baud_rate,                                       CR1,          BR,            BaudRate,                          SET_RMW     )\
-X(spi_enable,                                      CR1,          SPE,           SpiEnable,                         SET_RMW     )\
-X(frame_format,                                    CR1,          LSBFIRST,      FrameFormat,                       SET_RMW     )\
-X(internal_slave_select,                           CR1,          SSI,           InternalSlaveSelect,               SET_RMW     )\
-X(software_slave_management,                       CR1,          SSM,           SoftwareSlaveManagement,           SET_RMW     )\
-X(receive_only,                                    CR1,          RXONLY,        ReceiveOnly,                       SET_RMW     )\
-X(data_frame_format,                               CR1,          DFF,           DataFrameFormat,                   SET_RMW     )\
-X(crc_next,                                        CR1,          CRCNEXT,       CrcNext,                           SET_RMW     )\
-X(crc_enable,                                      CR1,          CRCEN,         CrcEnable,                         SET_RMW     )\
-X(bidirectional_output_enable,                     CR1,          BIDIOE,        BidirectionalOutputEnable,         SET_RMW     )\
-X(bidirectional_mode,                              CR1,          BIDIMODE,      BidirectionalMode,                 SET_RMW     )\
+/************************************************* SPI CR1 REGISTER **************************************************/\
+X(clock_phase,                                     CR1,          CPHA,          ClockPhase,                SET_RMW    )\
+X(clock_polarity,                                  CR1,          CPOL,          ClockPolarity,             SET_RMW    )\
+X(master_selection,                                CR1,          MSTR,          MasterSelection,           SET_RMW    )\
+X(baud_rate,                                       CR1,          BR,            BaudRate,                  SET_RMW    )\
+X(spi_enable,                                      CR1,          SPE,           SpiEnable,                 SET_RMW    )\
+X(frame_format,                                    CR1,          LSBFIRST,      FrameFormat,               SET_RMW    )\
+X(internal_slave_select,                           CR1,          SSI,           InternalSlaveSelect,       SET_RMW    )\
+X(software_slave_management,                       CR1,          SSM,           SoftwareSlaveManagement,   SET_RMW    )\
+X(receive_only,                                    CR1,          RXONLY,        ReceiveOnly,               SET_RMW    )\
+X(data_frame_format,                               CR1,          DFF,           DataFrameFormat,           SET_RMW    )\
+X(crc_next,                                        CR1,          CRCNEXT,       CrcNext,                   SET_RMW    )\
+X(crc_enable,                                      CR1,          CRCEN,         CrcEnable,                 SET_RMW    )\
+X(bidirectional_output_enable,                     CR1,          BIDIOE,        BidirectionalOutputEnable, SET_RMW    )\
+X(bidirectional_mode,                              CR1,          BIDIMODE,      BidirectionalMode,         SET_RMW    )\
 \
-/************************************************* SPI CR2 REGISTER ***************************************************/\
-X(rx_dma_enable,                                   CR2,          RXDMAEN,       RxDmaEnable,                       SET_RMW     )\
-X(tx_dma_enable,                                   CR2,          TXDMAEN,       TxDmaEnable,                       SET_RMW     )\
-X(ss_output_enable,                                CR2,          SSOE,          SsOutputEnable,                    SET_RMW     )\
-X(protocol_frame_format,                           CR2,          FRF,           FrameFormat,                       SET_RMW     )\
-X(error_interrupt_enable,                          CR2,          ERRIE,         ErrorInterruptEnable,              SET_RMW     )\
-X(rx_not_empty_interrupt_enable,                   CR2,          RXNEIE,        RxNotEmptyInterruptEnable,         SET_RMW     )\
-X(tx_empty_interrupt_enable,                       CR2,          TXEIE,         TxEmptyInterruptEnable,            SET_RMW     )\
+/************************************************* SPI CR2 REGISTER **************************************************/\
+X(rx_dma_enable,                                   CR2,          RXDMAEN,       RxDmaEnable,               SET_RMW    )\
+X(tx_dma_enable,                                   CR2,          TXDMAEN,       TxDmaEnable,               SET_RMW    )\
+X(ss_output_enable,                                CR2,          SSOE,          SsOutputEnable,            SET_RMW    )\
+X(protocol_frame_format,                           CR2,          FRF,           FrameFormat,               SET_RMW    )\
+X(error_interrupt_enable,                          CR2,          ERRIE,         ErrorInterruptEnable,      SET_RMW    )\
+X(rx_not_empty_interrupt_enable,                   CR2,          RXNEIE,        RxNotEmptyInterruptEnable, SET_RMW    )\
+X(tx_empty_interrupt_enable,                       CR2,          TXEIE,         TxEmptyInterruptEnable,    SET_RMW    )\
 \
-/************************************************* SPI SR REGISTER ****************************************************/\
-X(rx_not_empty,                                    SR,           RXNE,          RxNotEmpty,                        RO          )\
-X(tx_empty,                                        SR,           TXE,           TxEmpty,                           RO          )\
-X(channel_side,                                    SR,           CHSIDE,        ChannelSide,                       RO          )\
-X(underrun,                                        SR,           UDR,           Underrun,                          RO          )\
-X(crc_error,                                       SR,           CRCERR,        CrcError,                          CLEAR_RC_W0 )\
-X(mode_fault,                                      SR,           MODF,          ModeFault,                         RO          )\
-X(overrun,                                         SR,           OVR,           Overrun,                           RO          )\
-X(busy,                                            SR,           BSY,           Busy,                              RO          )\
-X(frame_format_error,                              SR,           FRE,           FrameFormatError,                  RO          )\
+/************************************************* SPI SR REGISTER ***************************************************/\
+X(rx_not_empty,                                    SR,           RXNE,          RxNotEmpty,                RO         )\
+X(tx_empty,                                        SR,           TXE,           TxEmpty,                   RO         )\
+X(channel_side,                                    SR,           CHSIDE,        ChannelSide,               RO         )\
+X(underrun,                                        SR,           UDR,           Underrun,                  RO         )\
+X(crc_error,                                       SR,           CRCERR,        CrcError,                  CLEAR_RC_W0)\
+X(mode_fault,                                      SR,           MODF,          ModeFault,                 RO         )\
+X(overrun,                                         SR,           OVR,           Overrun,                   RO         )\
+X(busy,                                            SR,           BSY,           Busy,                      RO         )\
+X(frame_format_error,                              SR,           FRE,           FrameFormatError,          RO         )\
 \
-/************************************************* SPI DR REGISTER ****************************************************/\
-X(data,                                            DR,           DR,            Data,                              SET_DIRECT  )\
+/************************************************* SPI DR REGISTER ***************************************************/\
+X(data,                                            DR,           DR,            Data,                      SET_DIRECT )\
 \
-/************************************************* SPI CRC REGISTERS **************************************************/\
-X(crc_polynomial,                                  CRCPR,        CRCPOLY,       CrcPolynomial,                     SET_DIRECT  )\
-X(rx_crc,                                          RXCRCR,       RXCRC,         RxCrc,                             RO          )\
-X(tx_crc,                                          TXCRCR,       TXCRC,         TxCrc,                             RO          )\
+/************************************************* SPI CRC REGISTERS *************************************************/\
+X(crc_polynomial,                                  CRCPR,        CRCPOLY,       CrcPolynomial,             SET_DIRECT )\
+X(rx_crc,                                          RXCRCR,       RXCRC,         RxCrc,                     RO         )\
+X(tx_crc,                                          TXCRCR,       TXCRC,         TxCrc,                     RO         )\
 \
-/************************************************* SPI I2SCFGR REGISTER ***********************************************/\
-X(channel_length,                                  I2SCFGR,      CHLEN,         ChannelLength,                     SET_RMW     )\
-X(data_length,                                     I2SCFGR,      DATLEN,        DataLength,                        SET_RMW     )\
-X(i2s_clock_polarity,                              I2SCFGR,      CKPOL,         ClockPolarity,                     SET_RMW     )\
-X(i2s_standard,                                    I2SCFGR,      I2SSTD,        I2SStandard,                       SET_RMW     )\
-X(pcm_sync,                                        I2SCFGR,      PCMSYNC,       PcmSync,                           SET_RMW     )\
-X(i2s_config,                                      I2SCFGR,      I2SCFG,        I2SConfig,                         SET_RMW     )\
-X(i2s_enable,                                      I2SCFGR,      I2SE,          I2SEnable,                         SET_RMW     )\
-X(i2s_mode,                                        I2SCFGR,      I2SMOD,        I2SMode,                           SET_RMW     )\
+/************************************************* SPI I2SCFGR REGISTER **********************************************/\
+X(channel_length,                                  I2SCFGR,      CHLEN,         ChannelLength,             SET_RMW    )\
+X(data_length,                                     I2SCFGR,      DATLEN,        DataLength,                SET_RMW    )\
+X(i2s_clock_polarity,                              I2SCFGR,      CKPOL,         ClockPolarity,             SET_RMW    )\
+X(i2s_standard,                                    I2SCFGR,      I2SSTD,        I2SStandard,               SET_RMW    )\
+X(pcm_sync,                                        I2SCFGR,      PCMSYNC,       PcmSync,                   SET_RMW    )\
+X(i2s_config,                                      I2SCFGR,      I2SCFG,        I2SConfig,                 SET_RMW    )\
+X(i2s_enable,                                      I2SCFGR,      I2SE,          I2SEnable,                 SET_RMW    )\
+X(i2s_mode,                                        I2SCFGR,      I2SMOD,        I2SMode,                   SET_RMW    )\
 \
-/************************************************* SPI I2SPR REGISTER *************************************************/\
-X(i2s_divider,                                     I2SPR,        I2SDIV,        I2SDivider,                        SET_RMW     )\
-X(odd_factor,                                      I2SPR,        ODD,           OddFactor,                         SET_RMW     )\
-X(master_clock_output_enable,                      I2SPR,        MCKOE,         MasterClockOutputEnable,           SET_RMW     )
+/************************************************* SPI I2SPR REGISTER ************************************************/\
+X(i2s_divider,                                     I2SPR,        I2SDIV,        I2SDivider,                SET_RMW    )\
+X(odd_factor,                                      I2SPR,        ODD,           OddFactor,                 SET_RMW    )\
+X(master_clock_output_enable,                      I2SPR,        MCKOE,         MasterClockOutputEnable,   SET_RMW    )
 
 /*----------------------------------------------------------------------------
  * Writer & Flag-Clearer Generators (Dispatched by 5th column)
