@@ -61,25 +61,43 @@ X(mode13,                MODER,     MODER_13,     Mode,                 SET_RMW 
 X(mode14,                MODER,     MODER_14,     Mode,                 SET_RMW )\
 X(mode15,                MODER,     MODER_15,     Mode,                 SET_RMW )\
 \
-/************************ GPIOx OTYPER REGISTER ********************************/\
-X(output_type0,           OTYPER,    OT_0,        OutputType,           SET_RMW )\
-X(output_type1,           OTYPER,    OT_1,        OutputType,           SET_RMW )\
-X(output_type2,           OTYPER,    OT_2,        OutputType,           SET_RMW )\
-X(output_type3,           OTYPER,    OT_3,        OutputType,           SET_RMW )\
-X(output_type4,           OTYPER,    OT_4,        OutputType,           SET_RMW )\
-X(output_type5,           OTYPER,    OT_5,        OutputType,           SET_RMW )\
-X(output_type6,           OTYPER,    OT_6,        OutputType,           SET_RMW )\
-X(output_type7,           OTYPER,    OT_7,        OutputType,           SET_RMW )\
-X(output_type8,           OTYPER,    OT_8,        OutputType,           SET_RMW )\
-X(output_type9,           OTYPER,    OT_9,        OutputType,           SET_RMW )\
-X(output_type10,          OTYPER,    OT_10,       OutputType,           SET_RMW )\
-X(output_type11,          OTYPER,    OT_11,       OutputType,           SET_RMW )\
-X(output_type12,          OTYPER,    OT_12,       OutputType,           SET_RMW )\
-X(output_type13,          OTYPER,    OT_13,       OutputType,           SET_RMW )\
-X(output_type14,          OTYPER,    OT_14,       OutputType,           SET_RMW )\
-X(output_type15,          OTYPER,    OT_15,       OutputType,           SET_RMW )\
+/*********************** GPIOx OTYPER REGISTER ********************************/\
+X(output_type0,          OTYPER,    OT_0,        OutputType,           SET_RMW )\
+X(output_type1,          OTYPER,    OT_1,        OutputType,           SET_RMW )\
+X(output_type2,          OTYPER,    OT_2,        OutputType,           SET_RMW )\
+X(output_type3,          OTYPER,    OT_3,        OutputType,           SET_RMW )\
+X(output_type4,          OTYPER,    OT_4,        OutputType,           SET_RMW )\
+X(output_type5,          OTYPER,    OT_5,        OutputType,           SET_RMW )\
+X(output_type6,          OTYPER,    OT_6,        OutputType,           SET_RMW )\
+X(output_type7,          OTYPER,    OT_7,        OutputType,           SET_RMW )\
+X(output_type8,          OTYPER,    OT_8,        OutputType,           SET_RMW )\
+X(output_type9,          OTYPER,    OT_9,        OutputType,           SET_RMW )\
+X(output_type10,         OTYPER,    OT_10,       OutputType,           SET_RMW )\
+X(output_type11,         OTYPER,    OT_11,       OutputType,           SET_RMW )\
+X(output_type12,         OTYPER,    OT_12,       OutputType,           SET_RMW )\
+X(output_type13,         OTYPER,    OT_13,       OutputType,           SET_RMW )\
+X(output_type14,         OTYPER,    OT_14,       OutputType,           SET_RMW )\
+X(output_type15,         OTYPER,    OT_15,       OutputType,           SET_RMW )\
 \
-/************************ GPIOx PUPDR REGISTER *********************************/\
+/************************ GPIOx OSPEEDR REGISTER ******************************/\
+X(output_speed0,          OSPEEDR,   OSPEEDR0,    OutputSpeed0,        SET_RMW )\
+X(output_speed1,          OSPEEDR,   OSPEEDR1,    OutputSpeed1,        SET_RMW )\
+X(output_speed2,          OSPEEDR,   OSPEEDR2,    OutputSpeed2,        SET_RMW )\
+X(output_speed3,          OSPEEDR,   OSPEEDR3,    OutputSpeed3,        SET_RMW )\
+X(output_speed4,          OSPEEDR,   OSPEEDR4,    OutputSpeed4,        SET_RMW )\
+X(output_speed5,          OSPEEDR,   OSPEEDR5,    OutputSpeed5,        SET_RMW )\
+X(output_speed6,          OSPEEDR,   OSPEEDR6,    OutputSpeed6,        SET_RMW )\
+X(output_speed7,          OSPEEDR,   OSPEEDR7,    OutputSpeed7,        SET_RMW )\
+X(output_speed8,          OSPEEDR,   OSPEEDR8,    OutputSpeed8,        SET_RMW )\
+X(output_speed9,          OSPEEDR,   OSPEEDR9,    OutputSpeed9,        SET_RMW )\
+X(output_speed10,         OSPEEDR,   OSPEEDR10,   OutputSpeed10,       SET_RMW )\
+X(output_speed11,         OSPEEDR,   OSPEEDR11,   OutputSpeed11,       SET_RMW )\
+X(output_speed12,         OSPEEDR,   OSPEEDR12,   OutputSpeed12,       SET_RMW )\
+X(output_speed13,         OSPEEDR,   OSPEEDR13,   OutputSpeed13,       SET_RMW )\
+X(output_speed14,         OSPEEDR,   OSPEEDR14,   OutputSpeed14,       SET_RMW )\
+X(output_speed15,         OSPEEDR,   OSPEEDR15,   OutputSpeed15,       SET_RMW )\
+\
+/************************ GPIOx PUPDR REGISTER ********************************/\
 X(pull_up_pull_down0,     PUPDR,     PUPDR_0,     PullUpPullDown,       SET_RMW )\
 X(pull_up_pull_down1,     PUPDR,     PUPDR_1,     PullUpPullDown,       SET_RMW )\
 X(pull_up_pull_down2,     PUPDR,     PUPDR_2,     PullUpPullDown,       SET_RMW )\
