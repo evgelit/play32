@@ -47,7 +47,7 @@ void init_example(void) {
 
 ## Development Status
 
-This project is actively under development. Core system, clock, power, Flash, I/O, interrupt, timer, serial, SPI/I2S, and watchdog modules (**RCC**, **PWR**, **FLASH**, **GPIO**, **SYSCFG**, **EXTI**, **NVIC**, **TIM2–TIM5**, **USART1/2/6**, **SPI1–SPI4 / I2S2–I2S3**, and **IWDG**) are **100% complete and fully operational**, along with full Doxygen API documentation and hardware-verified examples. Work is currently ongoing to expand this architecture to the remaining periphery of the MCU.
+This project is actively under development. Core system, clock, power, Flash, I/O, interrupt, timer, serial, SPI/I2S, I2C, and watchdog modules (**RCC**, **PWR**, **FLASH**, **GPIO**, **SYSCFG**, **EXTI**, **NVIC**, **TIM2–TIM5**, **USART1/2/6**, **SPI1–SPI4 / I2S2–I2S3**, **I2C1–I2C3**, and **IWDG**) are **100% complete and fully operational**, along with full Doxygen API documentation and hardware-verified examples. Work is currently ongoing to expand this architecture to the remaining periphery of the MCU.
 
 - [x] **RCC (Reset and Clock Control): Fully Completed (100%)**
   - [x] Oscillator & PLL control and status (`CR`, `PLLCFGR`, `PLLI2SCFGR`, `SSCGR`)
@@ -85,16 +85,21 @@ This project is actively under development. Core system, clock, power, Flash, I/
   - [x] APB1/APB2 peripheral addressing and full register map (`CR1`, `CR2`, `SR`, `DR`, `CRCPR`, `RXCRCR`, `TXCRCR`, `I2SCFGR`, `I2SPR`)
   - [x] Master/slave modes, baud rate prescalers (`BR[2:0]`), 8/16-bit frames, Motorola/TI protocols, software/hardware NSS, and DMA triggers
   - [x] Hardware CRC calculation (`CRCPR`, `RXCRCR`, `TXCRCR`) with atomic `rc_w0` `CRCERR` clearing and full I2S audio support
+- [x] **I2C (I2C1, I2C2, I2C3): Fully Completed (100%)**
+  - [x] APB1 peripheral addressing and register layout (`CR1`, `CR2`, `OAR1`, `OAR2`, `DR`, `SR1`, `SR2`, `CCR`, `TRISE`, `FLTR`)
+  - [x] Standard Mode (`100 kHz`) and Fast Mode (`400 kHz`) timing (`CCR`, `TRISE`), analog/digital noise filters (`FLTR`), and SMBus/PEC controls
+  - [x] Atomic `rc_w0` error flag clearing (`BERR`, `ARLO`, `AF`, `OVR`, `PECERR`, `TIMEOUT`, `SMBALERT`), 7/10-bit addressing, and DMA requests
 - [x] **IWDG (Independent Watchdog): Fully Completed (100%)**
   - [x] Dedicated ~32 kHz LSI hardware watchdog register map (`KR`, `PR`, `RLR`, `SR`)
   - [x] Write-only key commands (`0x5555` unlock, `0xAAAA` reload, `0xCCCC` start) via single `STR`
   - [x] Prescaler dividers (`/4` to `/256`), 12-bit reload counter (`0..4095`), and `PVU`/`RVU` synchronization flags
 - [x] **Documentation & Examples:**
-  - [x] Full Doxygen documentation across `RCC`, `PWR`, `FLASH`, `GPIOx`, `SYSCFG`, `EXTI`, `NVIC`, `TIMx`, `USART`, `SPI`, and `IWDG`
+  - [x] Full Doxygen documentation across `RCC`, `PWR`, `FLASH`, `GPIOx`, `SYSCFG`, `EXTI`, `NVIC`, `TIMx`, `USART`, `SPI`, `I2C`, and `IWDG`
   - [x] `examples/01_blinky_tim2` — Hardware-tested LED chaser using `TIM2` polling
   - [x] `examples/02_pwm_breathing_led` — 1 kHz hardware PWM LED fade using `TIM2_CH1` and `TIM3`
   - [x] `examples/03_usart_tx` — Periodic serial transmission over `USART2` (`PA2`/`PA3`) clocked by 25 MHz `HSE`
-  - [ ] Remaining MCU periphery (`I2C`, `ADC`, `DMA`, `RTC`) — *In Progress*
+  - [x] `examples/04_i2c_rm3100_magnetometer` — PNI RM3100 3-axis magnetometer readout over `I2C1` (`PB8`/`PB9`) with `USART2` output
+- [ ] Remaining MCU periphery (`ADC`, `DMA`, `RTC`) — *In Progress*
 
 ## Generating Documentation
 
