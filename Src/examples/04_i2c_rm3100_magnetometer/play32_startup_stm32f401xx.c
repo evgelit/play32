@@ -1,6 +1,5 @@
 #include <stdint.h>
 
-/* Символы границ памяти, определенные в скрипте линковщика (.ld) */
 extern uint32_t _estack;
 extern uint32_t _sidata;
 extern uint32_t _sdata;
@@ -8,14 +7,11 @@ extern uint32_t _edata;
 extern uint32_t _sbss;
 extern uint32_t _ebss;
 
-/* Точка входа в основную программу пользователя */
 extern int main(void);
 
-/* Прототипы системных обработчиков */
 void Reset_Handler(void);
 void Default_Handler(void);
 
-/* Системные исключения ядра ARM Cortex-M4 (слабые ссылки на заглушку) */
 void NMI_Handler(void)        __attribute__((weak, alias("Default_Handler")));
 void HardFault_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void MemManage_Handler(void)  __attribute__((weak, alias("Default_Handler")));
@@ -25,9 +21,6 @@ void SVC_Handler(void)        __attribute__((weak, alias("Default_Handler")));
 void DebugMon_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 void PendSV_Handler(void)     __attribute__((weak, alias("Default_Handler")));
 void SysTick_Handler(void)    __attribute__((weak, alias("Default_Handler")));
-
-/* Обработчики прерываний периферии (пример для уже написанных таймеров TIM2-TIM5) */
-/* Обработчики прерываний периферии STM32F401 (RM0368, Table 37) */
 void WWDG_IRQHandler(void)               __attribute__((weak, alias("Default_Handler")));
 void PVD_IRQHandler(void)                __attribute__((weak, alias("Default_Handler")));
 void TAMP_STAMP_IRQHandler(void)         __attribute__((weak, alias("Default_Handler")));
@@ -85,59 +78,39 @@ void I2C3_ER_IRQHandler(void)            __attribute__((weak, alias("Default_Han
 void FPU_IRQHandler(void)                __attribute__((weak, alias("Default_Handler")));
 void SPI4_IRQHandler(void)               __attribute__((weak, alias("Default_Handler")));
 
-
-/**
- * @brief  Заглушка для необработанных прерываний.
- * @note   Если сработает прерывание, для которого не написан свой обработчик,
- *         процессор зависнет здесь, что удобно отловить отладчиком.
- */
 void Default_Handler(void) {
     while (1) {
-        /* Бесконечный цикл ожидания отладчика */
     }
 }
 
-/**
- * @brief  Точка старта микроконтроллера после сброса (Reset).
- */
 void Reset_Handler(void) {
-    /* 1. Копируем секцию .data (инициализированные переменные) из FLASH в RAM */
     uint32_t *src = &_sidata;
     uint32_t *dst = &_sdata;
     while (dst < &_edata) {
         *dst++ = *src++;
     }
 
-    /* 2. Обнуляем секцию .bss (неинициализированные переменные) в RAM */
     dst = &_sbss;
     while (dst < &_ebss) {
         *dst++ = 0UL;
     }
 
-    /* 3. Включение аппаратного FPU (Cortex-M4: CP10 и CP11 Full Access) */
     (*(volatile uint32_t *)0xE000ED88UL) |= (0xFUL << 20);
     __asm volatile ("dsb");
     __asm volatile ("isb");
 
-    /* 4. Передаем управление в main() */
     (void)main();
 
-    /* Защита на случай выхода из main() */
     while (1) {
     }
 }
 
-/**
- * @brief  Таблица векторов прерываний (Vector Table) для STM32F401CC.
- * @note   Атрибут section(".isr_vector") помещает этот массив в самое начало FLASH
- *         согласно директиве KEEP(*(.isr_vector)) в скрипте линковщика.
- */
 __attribute__((section(".isr_vector"), used))
 const uint32_t vector_table[] = {
-    (uint32_t)&_estack,           /* 0x00: Начальное значение указателя стека (SP) */
-    (uint32_t)Reset_Handler,      /* 0x04: Reset Handler (точка старта программы) */
+    (uint32_t)&_estack,           /* 0x00: Initial stack pointer (SP) */
+    (uint32_t)Reset_Handler,      /* 0x04: Reset Handler */
     (uint32_t)NMI_Handler,        /* 0x08: Non Maskable Interrupt */
-    (uint32_t)HardFault_Handler,  /* 0x0C: Hard Fault (ошибка памяти/инструкций) */
+    (uint32_t)HardFault_Handler,  /* 0x0C: Hard Fault */
     (uint32_t)MemManage_Handler,  /* 0x10: Memory Management Fault */
     (uint32_t)BusFault_Handler,   /* 0x14: Bus Fault */
     (uint32_t)UsageFault_Handler, /* 0x18: Usage Fault */
@@ -152,7 +125,7 @@ const uint32_t vector_table[] = {
     (uint32_t)SysTick_Handler,    /* 0x3C: SysTick Timer */
 
 
-    /* Внешние прерывания (IRQ 0 ... 84 для STM32F401) */
+    /* Ext Interrupts (IRQ 0 ... 84 для STM32F401) */
     [16 + 28] = (uint32_t)TIM2_IRQHandler, /* IRQ 28: TIM2 global interrupt */
     [16 + 29] = (uint32_t)TIM3_IRQHandler, /* IRQ 29: TIM3 global interrupt */
     [16 + 30] = (uint32_t)TIM4_IRQHandler, /* IRQ 30: TIM4 global interrupt */
