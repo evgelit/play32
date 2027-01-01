@@ -127,6 +127,18 @@ This project is actively under development. Core system, clock, power, Flash, I/
   - [x] `examples/05_adc_uart_voltmeter` — High-voltage DC voltmeter (`0–100.00 V` via 31x divider on `PA0`) with 16x oversampling and `USART2` telemetry
 - [ ] Remaining MCU periphery (`DMA`, `RTC`, `TIM1`, `TIM9–TIM11`, `WWDG`, `CRC`) — *In Progress*
 
+## Extended Compatibility
+
+Although **Play32** was engineered and hardware-verified around the **STM32F401** (`Cortex-M4`), its modular, per-peripheral header architecture makes most drivers directly compatible with other **STM32F4** family microcontrollers that share the same ST IP blocks:
+
+| Compatibility Tier | Target MCUs | Details & Notes |
+| :--- | :--- | :--- |
+| **Drop-In Compatible (Near 100%)** | **`STM32F411`** *(e.g., Black Pill F411CE)*, **`STM32F401xB/C/D/E`** | Identical register memory maps and bitfields across `GPIOx`, `TIM2–TIM5`, `USART1/2/6`, `SPI1–SPI4 / I2S`, `I2C1–I2C3`, `ADC1`, `EXTI`, `SYSCFG`, `PWR`, and `IWDG`. Only `RCC` PLL limits (up to `100 MHz` on F411) and `FLASH` size/sector count differ slightly. |
+| **Peripheral-Level Compatible** | **`STM32F405` / `STM32F407` / `STM32F412` / `STM32F429` / `STM32F446`** | Standard ST IP blocks (`GPIO`, `USART`, `SPI`, `I2C`, `TIM2–TIM5`, `ADC`, `EXTI`, `IWDG`) share the same register layouts and bit positions, allowing individual headers to be reused with minimal or zero modification (excluding extra instances like `ADC2/3` or `UART4/5`). |
+| **Portable Architecture** | **Other `STM32` Cortex-M Families (`F0`, `F1`, `F3`, `G0`, `G4`, `L4`)** | Because each peripheral driver is decoupled into `<periph>_types.h` + `<periph>.h` X-Macro tables, porting to another STM32 family only requires updating base addresses and bitfield enums—application code stays unchanged. |
+
+> **Tip:** Since every peripheral header is completely independent (`#include "gpiox.h"`, `#include "adc.h"`, etc.), you can freely mix individual **Play32** peripheral drivers into existing CMSIS or multi-MCU projects without pulling in unused dependencies.
+
 
 ## Generating Documentation
 
