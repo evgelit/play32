@@ -1,3 +1,24 @@
+<p align="center">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+    <g stroke="#0F172A" stroke-width="3.5" stroke-linecap="round">
+      <line x1="22" y1="6" x2="22" y2="13"/>
+      <line x1="32" y1="6" x2="32" y2="13"/>
+      <line x1="42" y1="6" x2="42" y2="13"/>
+      <line x1="22" y1="51" x2="22" y2="58"/>
+      <line x1="32" y1="51" x2="32" y2="58"/>
+      <line x1="42" y1="51" x2="42" y2="58"/>
+      <line x1="6" y1="22" x2="13" y2="22"/>
+      <line x1="6" y1="32" x2="13" y2="32"/>
+      <line x1="6" y1="42" x2="13" y2="42"/>
+      <line x1="51" y1="22" x2="58" y2="22"/>
+      <line x1="51" y1="32" x2="58" y2="32"/>
+      <line x1="51" y1="42" x2="58" y2="42"/>
+    </g>
+    <rect x="14" y="14" width="36" height="36" rx="7" fill="#0F172A"/>
+    <path d="M27.5 23.5L41.5 32L27.5 40.5V23.5Z" fill="#38BDF8"/>
+  </svg>
+</p>
+
 # Play32 HAL (STM32F401 CCU)
 
 **Play32** is a lightweight, open-source, and completely free Hardware Abstraction Layer (HAL) for the STM32F401 microcontroller.
